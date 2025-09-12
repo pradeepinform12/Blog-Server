@@ -4,6 +4,10 @@ import { create, deletepost, getposts, updatepost } from '../controllers/post.co
 
 const router = express.Router();
 
+router.get('/', (req, res) => {
+  res.json({ message: 'Post API is working 🚀' });
+});
+
 router.post('/create', verifyToken, create)
 router.get('/getposts', getposts)
 router.delete('/deletepost/:postId/:userId', verifyToken, deletepost)
