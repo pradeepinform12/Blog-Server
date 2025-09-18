@@ -6,6 +6,7 @@ import authRoutes from './routes/auth.route.js';
 import postRoutes from './routes/post.route.js';
 import commentRoutes from './routes/comment.route.js';
 import cookieParser from 'cookie-parser';
+import cors from 'cors';   // ⬅️ CORS import
 
 dotenv.config();
 
@@ -19,6 +20,13 @@ mongoose
   });
 
 const app = express();
+
+// ✅ CORS middleware (frontend ko allow karne ke liye)
+app.use(cors({
+  origin: ["http://localhost:5173",
+  "https://blog-artical.vercel.app"], 
+  credentials: true
+}));
 
 app.use(express.json());
 app.use(cookieParser());
